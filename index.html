@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josafat Pardamean Pakpahan | Full-Stack &amp; Back-End Software Engineer</title>
+    <meta name="description" content="Portofolio interaktif Josafat Pardamean Pakpahan — Full-Stack & Back-End Software Engineer, Lulusan S1 Teknik Informatika UNIKOM, Tersertifikasi BNSP Web Developer.">
+
+    <!-- Google Fonts: Inter, Space Grotesk, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- jsPDF CDN for Instant Client-Side A4 CV PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        nv: {
+                            green: '#76b900',
+                            greenBright: '#8ce000',
+                            black: '#000000',
+                            surface: '#111111',
+                            card: '#1a1a1a',
+                            border: '#262626',
+                            muted: '#b3b3b3',
+                            text: '#d1d5db',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom NVIDIA Animations, Scroll Reveal, 3D Tilt & Print Styles -->
+    <style>
+        :root {
+            --nv-green: #76b900;
+            --nv-green-glow: rgba(118, 185, 0, 0.35);
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 1. Top Scroll Progress Bar */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #76b900 0%, #8ce000 100%);
+            box-shadow: 0 0 12px rgba(118, 185, 0, 0.9);
+            z-index: 9999;
+            transition: width 0.08s linear;
+        }
+
+        /* 2. Glassmorphism Sub-Navbar & Active Scrollspy Underline */
+        .nv-glass-nav {
+            background: rgba(10, 10, 10, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background-color: #76b900;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 8px rgba(118, 185, 0, 0.7);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+        .nav-link.active {
+            color: #76b900;
+        }
+
+        /* 3. Hero Staggered Reveal Animations */
+        @keyframes heroSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: heroSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-delay-1 { animation-delay: 0.1s; }
+        .hero-delay-2 { animation-delay: 0.22s; }
+        .hero-delay-3 { animation-delay: 0.34s; }
+        .hero-delay-4 { animation-delay: 0.46s; }
+        .hero-delay-5 { animation-delay: 0.58s; }
+
+        /* 4. IntersectionObserver Scroll-Reveal Classes */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-42px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(42px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) scale(1) !important;
+        }
+
+        /* 5. Interactive NVIDIA Card with Spotlight Glow & 3D Tilt */
+        .nv-card {
+            position: relative;
+            background-color: #1a1a1a;
+            border: 1px solid #262626;
+            border-radius: 2px;
+            transform-style: preserve-3d;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.18s ease-out;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+        .nv-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            background: radial-gradient(
+                420px circle at var(--mouse-x) var(--mouse-y),
+                rgba(118, 185, 0, 0.16),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .nv-card:hover::before {
+            opacity: 1;
+        }
+        .nv-card:hover {
+            border-color: #76b900;
+            box-shadow: 0 14px 34px rgba(118, 185, 0, 0.16);
+        }
+
+        /* NVIDIA Sharp Green CTA Button */
+        .nv-btn-primary {
+            background-color: #76b900;
+            color: #000000;
+            font-weight: 700;
+            border-radius: 2px;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+        .nv-btn-primary:hover {
+            background-color: #8ce000;
+            box-shadow: 0 0 18px rgba(118, 185, 0, 0.45);
+        }
+        .nv-btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Portrait Frame Tech Corner Brackets */
+        .tech-bracket {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: #76b900;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* 6. Floating Quick-Nav Dot Tooltip */
+        .dot-nav-item .dot-tooltip {
+            opacity: 0;
+            transform: translateX(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+        .dot-nav-item:hover .dot-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .dot-nav-item.active .dot-indicator {
+            background-color: #76b900;
+            transform: scale(1.35);
+            box-shadow: 0 0 10px #76b900;
+        }
+
+        /* 7. Modal Smooth Transition */
+        .nv-modal-backdrop {
+            transition: opacity 0.28s ease;
+        }
+        .nv-modal-panel {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76b900;
+        }
+
+        /* ===== ENHANCED ANIMATIONS ===== */
+
+        /* Custom Magnetic Cursor */
+        #custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #76b900;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+            mix-blend-mode: difference;
+        }
+        #cursor-follower {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(118,185,0,0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+        }
+        body:hover #cursor-follower { opacity: 1; }
+        a:hover ~ #custom-cursor, button:hover ~ #custom-cursor { transform: scale(2.5); }
+
+        /* Glitch Text Effect */
+        @keyframes glitch1 {
+            0%, 100% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 0); }
+            20% { clip-path: inset(92% 0 1% 0); transform: translate(1px, 0); }
+            40% { clip-path: inset(43% 0 1% 0); transform: translate(-1px, 0); }
+            60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, 0); }
+            80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, 0); }
+        }
+        @keyframes glitch2 {
+            0%, 100% { clip-path: inset(10% 0 85% 0); transform: translate(1px, 0); }
+            20% { clip-path: inset(70% 0 15% 0); transform: translate(-2px, 0); }
+            40% { clip-path: inset(88% 0 2% 0); transform: translate(2px, 0); }
+            60% { clip-path: inset(5% 0 80% 0); transform: translate(-1px, 0); }
+            80% { clip-path: inset(60% 0 20% 0); transform: translate(1px, 0); }
+        }
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            color: #76b900;
+        }
+        .glitch-text::before {
+            animation: glitch1 4s infinite linear alternate-reverse;
+            opacity: 0;
+        }
+        .glitch-text::after {
+            animation: glitch2 3s infinite linear alternate-reverse;
+            opacity: 0;
+            color: #8ce000;
+        }
+        .glitch-text:hover::before,
+        .glitch-text:hover::after {
+            opacity: 0.7;
+        }
+
+        /* Typewriter Cursor */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink-cursor 0.75s step-end infinite;
+            color: #76b900;
+            font-weight: 300;
+        }
+        @keyframes blink-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animated Skill Progress Bars */
+        .skill-bar-wrapper {
+            margin-bottom: 14px;
+        }
+        .skill-bar-track {
+            height: 4px;
+            background: #262626;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #76b900, #8ce000);
+            width: 0%;
+            transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(118,185,0,0.6);
+            position: relative;
+        }
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -3px;
+            width: 2px;
+            height: 10px;
+            background: #8ce000;
+            box-shadow: 0 0 8px #8ce000;
+        }
+
+        /* Floating Particles in Hero */
+        #particles-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: #76b900;
+            animation: float-particle linear infinite;
+            opacity: 0;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Matrix Rain Effect on Hero */
+        #matrix-canvas {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        /* Scanline overlay */
+        .scanlines::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.03) 2px,
+                rgba(0,0,0,0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Neon border pulse on hero card */
+        @keyframes neon-pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(118,185,0,0.2), 0 0 30px rgba(118,185,0,0.1); border-color: rgba(118,185,0,0.5); }
+            50% { box-shadow: 0 0 20px rgba(118,185,0,0.4), 0 0 60px rgba(118,185,0,0.2); border-color: rgba(118,185,0,0.9); }
+        }
+        #hero-parallax-card {
+            animation: neon-pulse 3s ease-in-out infinite;
+        }
+
+        /* Section divider animated line */
+        .nv-divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #76b900, transparent);
+            animation: scan-line 3s ease-in-out infinite;
+        }
+        @keyframes scan-line {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Hover glow on nav links */
+        .nav-link:hover {
+            color: #8ce000;
+            text-shadow: 0 0 8px rgba(118,185,0,0.6);
+        }
+
+        /* Animated gradient text for hero name */
+        @keyframes shimmer-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .shimmer-green {
+            background: linear-gradient(90deg, #76b900, #8ce000, #a0e800, #76b900);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-text 3s linear infinite;
+        }
+
+        /* Metric card hover animation */
+        .metric-card-enhanced {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .metric-card-enhanced:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(118,185,0,0.15);
+        }
+
+        /* Floating badge animation */
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-badge {
+            animation: float-badge 3s ease-in-out infinite;
+        }
+
+        /* Tech tag hover shimmer */
+        .tech-tag {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+        .tech-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(118,185,0,0.15), transparent);
+            transition: left 0.4s ease;
+        }
+        .tech-tag:hover::before {
+            left: 100%;
+        }
+        .tech-tag:hover {
+            border-color: #76b900;
+            color: #76b900;
+        }
+
+        /* Rotating border animation for status badge */
+        @keyframes rotate-border {
+            to { transform: rotate(360deg); }
+        }
+        .status-ring {
+            position: relative;
+        }
+        .status-ring::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 2px;
+            background: conic-gradient(from 0deg, transparent 70%, #76b900);
+            animation: rotate-border 3s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Back to top enhanced */
+        #back-to-top-btn:hover {
+            box-shadow: 0 0 25px rgba(118,185,0,0.4);
+        }
+
+        /* Hexagon background pattern */
+        .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zM28 100L0 84V50l28-16 28 16v34L28 100z' stroke='%2376b900' stroke-width='0.3' fill='none' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        /* Loading bar on initial page load */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 0.5s ease;
+        }
+        #page-loader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-bar-track {
+            width: 200px;
+            height: 2px;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #76b900, #8ce000);
+            box-shadow: 0 0 10px #76b900;
+            animation: loader-progress 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes loader-progress {
+            0% { width: 0%; }
+            60% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* Section transition wave */
+        .wave-divider {
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        /* Card entrance with 3D flip */
+        @keyframes card-flip-in {
+            from { opacity: 0; transform: perspective(600px) rotateY(-15deg) translateX(-20px); }
+            to { opacity: 1; transform: perspective(600px) rotateY(0deg) translateX(0); }
+        }
+        .card-flip-enter {
+            animation: card-flip-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animated dot grid background */
+        .dot-grid-bg {
+            background-image: radial-gradient(circle, #262626 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Glowing button pulse */
+        .nv-btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+        .nv-btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #76b900, #8ce000, #76b900);
+            background-size: 200%;
+            border-radius: 2px;
+            animation: shimmer-text 2s linear infinite;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .nv-btn-primary:hover::after {
+            opacity: 0.4;
+        }
+
+        /* Smooth section reveal with blur */
+        .section-reveal {
+            opacity: 0;
+            filter: blur(4px);
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-reveal.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Print / Save as PDF Optimization */
+        @media print {
+            .no-print, #scroll-progress-bar, #floating-dot-nav, #back-to-top-btn, #hero-neural-canvas {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+            }
+            section, header, footer {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+                break-inside: avoid;
+            }
+            .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .hero-animate {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                animation: none !important;
+            }
+            .nv-card {
+                background: #ffffff !important;
+                border: 1px solid #cccccc !important;
+                box-shadow: none !important;
+                transform: none !important;
+            }
+            .nv-card::before {
+                display: none !important;
+            }
+            .text-white, .text-nv-text, .text-nv-muted, .text-gray-300, .text-gray-400 {
+                color: #111111 !important;
+            }
+            .text-nv-green {
+                color: #3f6212 !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-nv-green selection:text-black">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="no-print"></div>
+    <div id="cursor-follower" class="no-print"></div>
+
+    <!-- Page Loader -->
+    <div id="page-loader" class="no-print">
+        <div class="text-center">
+            <div class="flex items-center gap-2.5 justify-center mb-6">
+                <span class="w-3 h-6 bg-nv-green inline-block"></span>
+                <span class="font-display font-bold text-xl tracking-[0.14em] uppercase text-white">JOSAFAT</span>
+            </div>
+            <div class="loader-bar-track mb-4">
+                <div class="loader-bar-fill"></div>
+            </div>
+            <p class="font-mono text-xs text-gray-500 uppercase tracking-wider" id="loader-text">Initializing Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- 1. Top Scroll Progress Bar -->
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- Toast Notification -->
+    <div id="nv-toast" class="fixed bottom-6 left-6 z-50 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 no-print">
+        <div class="bg-[#111111] border-l-4 border-nv-green border border-nv-border text-white px-5 py-3 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-3">
+            <span class="w-2.5 h-2.5 bg-nv-green inline-block animate-pulse"></span>
+            <span id="nv-toast-text">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- 2. Floating Quick-Nav Dot Navigation (Right Side) -->
+    <aside id="floating-dot-nav" aria-label="Navigasi Cepat" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-3.5 no-print">
+        <a href="#profil" data-target="profil" class="dot-nav-item active flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">01. Profil</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+        <a href="#metrik" data-target="metrik" class="dot-nav-item flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">02. Metrik</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+        <a href="#produk" data-target="produk" class="dot-nav-item flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">03. Proyek</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+        <a href="#teknologi" data-target="teknologi" class="dot-nav-item flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">04. Tech Stack</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+        <a href="#cv-section" data-target="cv-section" class="dot-nav-item flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">05. Curriculum Vitae</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+        <a href="#kontak" data-target="kontak" class="dot-nav-item flex items-center justify-end gap-2.5 group">
+            <span class="dot-tooltip bg-[#111111] border border-nv-green/50 text-white font-mono text-[11px] px-2.5 py-1 rounded-[2px] shadow-lg">06. Kontak</span>
+            <span class="dot-indicator w-2.5 h-2.5 bg-gray-600 group-hover:bg-nv-green transition-all duration-200 block"></span>
+        </a>
+    </aside>
+
+    <!-- 3. Dual-Bar Sticky Navigation (NVIDIA GeForce Style — Clean Typographic Branding, NO Eye Logo) -->
+    <header class="sticky top-0 z-40 w-full shadow-2xl no-print">
+        <!-- Row 1: Clean White Utility Bar -->
+        <div class="bg-white text-black border-b border-gray-200">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-10 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-5">
+                    <!-- Clean Geometric Accent Bar + Bold Typographic Brand (No Eye Icon) -->
+                    <a href="#profil" class="flex items-center gap-2.5 group">
+                        <span class="w-2.5 h-5 bg-nv-green inline-block transition-transform duration-300 group-hover:scale-y-110"></span>
+                        <span class="font-display font-bold text-base tracking-[0.14em] uppercase text-black">JOSAFAT</span>
+                    </a>
+                    <span class="hidden md:inline-block text-gray-300">|</span>
+                    <span class="hidden md:inline-block font-mono text-[11px] font-semibold text-gray-700">
+                        S1 Teknik Informatika UNIKOM • BNSP Certified Web Developer
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-4 font-semibold text-gray-700">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 text-gray-600">
+                        <span class="w-2 h-2 bg-nv-green inline-block"></span>
+                        Bandung, ID
+                    </span>
+                    <a href="https://github.com/joesafat123" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">GitHub</a>
+                    <a href="https://www.linkedin.com/in/josafat-pardamean-p-6486ab3b5" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">LinkedIn</a>
+                    <button onclick="downloadCVPDF()" type="button" class="px-2.5 py-1 bg-black hover:bg-gray-800 text-white text-[11px] font-bold rounded-[2px] transition-colors inline-flex items-center gap-1.5">
+                        <svg class="w-3 h-3 text-nv-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>CV PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Dark Glassmorphism Sub-Nav with Scrollspy Active Underline -->
+        <div class="nv-glass-nav text-white border-b border-nv-border">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
+                <div class="flex items-center gap-7">
+                    <a href="#profil" class="font-mono font-bold text-xs sm:text-sm tracking-wider uppercase text-white hover:text-nv-green transition-colors">
+                        PORTFOLIO <span class="text-nv-green">//</span> DEV
+                    </a>
+                    <nav id="desktop-scrollspy-nav" class="hidden lg:flex items-center gap-6 text-xs font-semibold text-gray-300">
+                        <a href="#profil" data-target="profil" class="nav-link active">Profil</a>
+                        <a href="#metrik" data-target="metrik" class="nav-link">Ringkasan Metrik</a>
+                        <a href="#produk" data-target="produk" class="nav-link">Proyek Perangkat Lunak</a>
+                        <a href="#teknologi" data-target="teknologi" class="nav-link">Tech Stack</a>
+                        <a href="#cv-section" data-target="cv-section" class="nav-link">Curriculum Vitae</a>
+                    </nav>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="downloadCVPDF()" type="button" class="nv-btn-primary px-3.5 py-1.5 text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Unduh CV (PDF)</span>
+                    </button>
+                    <a href="#kontak" class="hidden sm:inline-flex px-3.5 py-1.5 bg-[#1a1a1a] hover:bg-[#242424] border border-nv-border hover:border-nv-green text-xs font-bold uppercase tracking-wider text-white rounded-[2px] transition-colors">
+                        Kontak
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu Navigasi" class="lg:hidden p-1.5 text-white hover:text-nv-green">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Drawer -->
+            <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#0e0e0e] border-t border-nv-border px-4 py-4 space-y-2.5 text-sm font-semibold">
+                <a href="#profil" class="block py-1.5 text-gray-200 hover:text-nv-green">01. Profil Utama</a>
+                <a href="#metrik" class="block py-1.5 text-gray-200 hover:text-nv-green">02. Ringkasan Metrik</a>
+                <a href="#produk" class="block py-1.5 text-gray-200 hover:text-nv-green">03. Proyek Perangkat Lunak</a>
+                <a href="#teknologi" class="block py-1.5 text-gray-200 hover:text-nv-green">04. Tech Stack &amp; Arsitektur</a>
+                <a href="#cv-section" class="block py-1.5 text-gray-200 hover:text-nv-green">05. Curriculum Vitae (CV)</a>
+                <a href="#kontak" class="block py-1.5 text-nv-green">06. Kontak Langsung</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 4. Hero Section with Formal Portrait Photo (1795419698026.jpg) & Download CV CTA -->
+        <section id="profil" class="relative min-h-[86vh] flex items-center bg-black overflow-hidden border-b border-nv-border">
+            <!-- Matrix Rain Canvas -->
+            <canvas id="matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none no-print"></canvas>
+
+            <!-- Floating Particles Container -->
+            <div id="particles-container" class="no-print"></div>
+
+            <!-- Animated Neural Network / Particle Grid Canvas -->
+            <canvas id="hero-neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-50"></canvas>
+
+            <!-- Ambient NVIDIA Radial Glow -->
+            <div class="absolute -right-24 top-1/4 w-[480px] h-[480px] rounded-full bg-nv-green/10 blur-[120px] pointer-events-none"></div>
+            <div class="absolute -left-32 bottom-1/4 w-[320px] h-[320px] rounded-full bg-nv-green/5 blur-[100px] pointer-events-none animate-pulse"></div>
+
+            <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 py-14 sm:py-20 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Editorial Headline -->
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <div class="hero-animate hero-delay-1 inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#111111] border border-nv-green/40 rounded-[2px] mb-5">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-nv-green opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-nv-green"></span>
+                            </span>
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">
+                                AVAILABLE FOR HIRE • FULL-STACK &amp; BACK-END ENGINEER
+                            </span>
+                        </div>
+
+                        <h1 class="hero-animate hero-delay-2 font-display text-4xl sm:text-5xl lg:text-[60px] font-bold leading-[1.06] tracking-tight text-white">
+                            <span class="glitch-text" data-text="Josafat Pardamean">Josafat Pardamean</span> <span class="shimmer-green glitch-text" data-text="Pakpahan">Pakpahan</span>
+                        </h1>
+
+                        <p class="hero-animate hero-delay-3 mt-3 font-display text-lg sm:text-2xl font-semibold text-gray-200">
+                            <span id="typewriter-text" class="typewriter-cursor"></span>
+                        </p>
+
+                        <p class="hero-animate hero-delay-4 mt-4 text-sm sm:text-base text-nv-text leading-relaxed max-w-2xl">
+                            Lulusan Teknik Informatika Universitas Komputer Indonesia (UNIKOM) dengan fokus pengembangan Back-End dan Full-Stack (<strong class="text-white">PostgreSQL, Laravel, Python, Java, React.js</strong>) serta perancangan <strong class="text-white">RESTful API</strong>. Terbiasa bekerja secara mandiri dengan inisiatif tinggi dalam menggali kebutuhan sistem, memecahkan masalah secara analitis (<em>problem solving</em>), mengintegrasikan API pihak ketiga (<em>payment gateway</em> &amp; WhatsApp API), serta membangun antarmuka <em>front-end</em>. Tersertifikasi <strong class="text-white">BNSP Web Developer</strong>.
+                        </p>
+
+                        <div class="hero-animate hero-delay-5 mt-8 flex flex-wrap items-center gap-3.5 no-print">
+                            <button onclick="downloadCVPDF()" type="button" class="nv-btn-primary px-6 py-3.5 text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span>Unduh CV (PDF)</span>
+                            </button>
+                            <a href="#produk" class="px-6 py-3.5 bg-[#111111] hover:bg-[#1a1a1a] border border-nv-border hover:border-nv-green text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] transition-all inline-flex items-center gap-2">
+                                <span>Lihat Proyek</span>
+                                <span class="text-nv-green font-extrabold">&gt;</span>
+                            </a>
+                            <button onclick="copyEmailAddress()" type="button" class="px-5 py-3.5 bg-black hover:bg-[#161616] border border-nv-border text-gray-300 hover:text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-[2px] transition-all">
+                                Salin Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Framed Formal Portrait Photo Card (1795419698026.jpg) -->
+                    <div class="lg:col-span-5 order-1 lg:order-2 hero-animate hero-delay-3">
+                        <div id="hero-parallax-card" class="nv-card max-w-sm mx-auto lg:ml-auto p-4 sm:p-5 bg-[#111111] border border-nv-green/50 shadow-[0_0_40px_rgba(118,185,0,0.14)] relative transition-transform duration-150 ease-out">
+                            <!-- Corner Tech Brackets -->
+                            <span class="tech-bracket top-2 left-2 border-t-2 border-l-2"></span>
+                            <span class="tech-bracket top-2 right-2 border-t-2 border-r-2"></span>
+                            <span class="tech-bracket bottom-2 left-2 border-b-2 border-l-2"></span>
+                            <span class="tech-bracket bottom-2 right-2 border-b-2 border-r-2"></span>
+
+                            <!-- Portrait Image Container -->
+                            <div class="relative aspect-[3/4] w-full overflow-hidden bg-[#0a0a0a] border border-nv-border rounded-[2px]">
+                                <img
+                                    src="1795419698026.jpg"
+                                    alt="Foto Formal Josafat Pardamean Pakpahan"
+                                    class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x800/111111/76b900?text=JOSAFAT+PARDAMEAN';"
+                                />
+                                <!-- Subtle Bottom Gradient Overlay for Status Pill -->
+                                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none"></div>
+
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 bg-black/90 border border-nv-green/60 font-mono text-[10px] font-bold uppercase tracking-wider text-nv-green">
+                                        OPEN TO WORK // BANDUNG, ID
+                                    </span>
+                                    <span class="px-2 py-1 bg-nv-green text-black font-mono text-[10px] font-extrabold uppercase">
+                                        BNSP
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Compact Telemetry Footer Inside Photo Card -->
+                            <div class="mt-4 pt-3 border-t border-nv-border flex items-center justify-between font-mono text-[11px]">
+                                <div>
+                                    <p class="text-white font-bold">S1 Teknik Informatika</p>
+                                    <p class="text-gray-400">UNIKOM • IPK 2.94/4.00</p>
+                                </div>
+                                <button onclick="openCVPreviewModal()" type="button" class="px-2.5 py-1.5 bg-[#1a1a1a] hover:bg-nv-green hover:text-black border border-nv-border text-nv-green font-bold text-[10px] uppercase tracking-wider rounded-[2px] transition-colors no-print">
+                                    Pratinjau CV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Animated Metrics & Key Credentials Strip -->
+        <section id="metrik" class="py-12 sm:py-16 px-4 sm:px-6 bg-[#0a0a0a] border-b border-nv-border">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Counter 1: IPK -->
+                    <div class="reveal-scale nv-card metric-card-enhanced p-6 border-l-2 border-l-nv-green" style="transition-delay: 0ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-gray-400">IPK Sarjana (UNIKOM)</p>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="metric-counter font-display text-4xl sm:text-5xl font-bold text-nv-green" data-target="2.94" data-decimals="2" data-suffix="">0.00</span>
+                            <span class="font-mono text-xs text-gray-400">/ 4.00</span>
+                        </div>
+                        <p class="mt-2 text-xs text-nv-text">S1 Teknik Informatika (Okt 2022 – Okt 2026)</p>
+                    </div>
+
+                    <!-- Counter 2: Sertifikasi -->
+                    <div class="reveal-scale nv-card metric-card-enhanced p-6 border-l-2 border-l-nv-green" style="transition-delay: 100ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-gray-400">Sertifikasi Resmi</p>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="metric-counter font-display text-4xl sm:text-5xl font-bold text-white" data-target="2" data-decimals="0" data-suffix="">0</span>
+                        </div>
+                        <p class="mt-2 text-xs text-nv-text">BNSP Web Developer &amp; Google Gemini</p>
+                    </div>
+
+                    <!-- Counter 3: Proyek Utama -->
+                    <div class="reveal-scale nv-card metric-card-enhanced p-6 border-l-2 border-l-nv-green" style="transition-delay: 200ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-gray-400">Proyek Utama</p>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="metric-counter font-display text-4xl sm:text-5xl font-bold text-nv-green" data-target="3" data-decimals="0" data-suffix="">0</span>
+                        </div>
+                        <p class="mt-2 text-xs text-nv-text">Full-Stack Web, REST API &amp; Android OpenCV</p>
+                    </div>
+
+                    <!-- Counter 4: Tech Stack -->
+                    <div class="reveal-scale nv-card metric-card-enhanced p-6 border-l-2 border-l-nv-green" style="transition-delay: 300ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-gray-400">Tech Stack &amp; Tools</p>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="metric-counter font-display text-4xl sm:text-5xl font-bold text-white" data-target="15" data-decimals="0" data-suffix="+">0+</span>
+                        </div>
+                        <p class="mt-2 text-xs text-nv-text">Laravel, React, Python, Java, SQL, Git</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Produk & Proyek Showcase (3 Software Engineering Projects Only) -->
+        <section id="produk" class="py-16 sm:py-24 px-4 sm:px-6 bg-black border-b border-nv-border">
+            <div class="max-w-[1280px] mx-auto">
+                <!-- Header + Interactive Filter & Carousel Arrows -->
+                <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-1">FEATURED ENGINEERING BUILDS</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                            Proyek Pengembangan Perangkat Lunak
+                        </h2>
+                        <p class="mt-2 text-sm text-nv-text max-w-2xl">
+                            Rekam jejak pembangunan aplikasi web full-stack, arsitektur RESTful API, integrasi sistem pembayaran, serta pemrosesan citra computer vision.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 no-print">
+                        <!-- Category Filter Pills -->
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-filter="all" class="proj-filter px-3.5 py-2 text-xs font-bold bg-nv-green text-black rounded-[2px] transition-all">
+                                Semua (3)
+                            </button>
+                            <button type="button" data-filter="fullstack" class="proj-filter px-3.5 py-2 text-xs font-bold bg-[#1a1a1a] text-gray-300 hover:text-white border border-nv-border rounded-[2px] transition-all">
+                                Full-Stack &amp; API
+                            </button>
+                            <button type="button" data-filter="mobile" class="proj-filter px-3.5 py-2 text-xs font-bold bg-[#1a1a1a] text-gray-300 hover:text-white border border-nv-border rounded-[2px] transition-all">
+                                Mobile &amp; Computer Vision
+                            </button>
+                        </div>
+
+                        <!-- NVIDIA Green Square Prev/Next Spotlight Controls -->
+                        <div class="hidden sm:flex items-center gap-2">
+                            <button type="button" onclick="cycleProjectSpotlight(-1)" aria-label="Sorotan Sebelumnya" class="w-9 h-9 bg-nv-green hover:bg-nv-greenBright text-black font-bold rounded-[2px] flex items-center justify-center transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="cycleProjectSpotlight(1)" aria-label="Sorotan Berikutnya" class="w-9 h-9 bg-nv-green hover:bg-nv-greenBright text-black font-bold rounded-[2px] flex items-center justify-center transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Column Interactive Project Cards -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Project 1: Website E-Commerce Full-Stack & Payment Gateway Midtrans -->
+                    <article data-categories="fullstack" onclick="openCaseStudy('ecommerce')" style="transition-delay: 0ms;" class="reveal-up project-card nv-card cursor-pointer overflow-hidden flex flex-col justify-between group">
+                        <div class="relative z-10">
+                            <div class="h-44 bg-[#111111] border-b border-nv-border p-5 relative overflow-hidden flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 bg-nv-green text-black font-mono text-[10px] font-bold uppercase">Full-Stack &amp; Webhook</span>
+                                    <span class="font-mono text-[11px] text-gray-400">2026</span>
+                                </div>
+                                <div class="bg-black/90 border border-nv-border p-3 rounded-[2px] font-mono text-[11px] text-gray-300">
+                                    <div class="flex justify-between text-nv-green mb-1">
+                                        <span>WEBHOOK /midtrans/status</span>
+                                        <span>REAL-TIME</span>
+                                    </div>
+                                    <p class="text-gray-400 truncate">Laravel REST API + PostgreSQL + React.js</p>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="font-mono text-xs font-semibold text-nv-green uppercase">
+                                    E-Commerce &amp; Payment Architecture
+                                </p>
+                                <h3 class="mt-1.5 font-display text-2xl font-bold text-white group-hover:text-nv-green transition-colors">
+                                    Website E-Commerce Full-Stack &amp; Midtrans
+                                </h3>
+                                <p class="mt-3 text-sm text-nv-text leading-relaxed">
+                                    Merancang arsitektur <em>back-end</em> (<strong>Laravel</strong>) dan basis data relasional <strong>PostgreSQL serta MySQL</strong>, membangun <strong>RESTful API</strong> dengan integrasi <em>webhook</em> otomatis <strong>Midtrans</strong> secara <em>real-time</em>, serta antarmuka <strong>React.js</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 px-6 pb-6 pt-2">
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">Laravel</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">React.js</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">PostgreSQL</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">Midtrans</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-nv-green transition-colors no-print">
+                                Buka Studi Kasus
+                                <span class="text-nv-green font-extrabold transition-transform group-hover:translate-x-1">&gt;</span>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Aplikasi Android Deteksi Warna Cat Kendaraan (Skripsi) -->
+                    <article data-categories="mobile" onclick="openCaseStudy('skripsi')" style="transition-delay: 100ms;" class="reveal-up project-card nv-card cursor-pointer overflow-hidden flex flex-col justify-between group">
+                        <div class="relative z-10">
+                            <div class="h-44 bg-[#111111] border-b border-nv-border p-5 relative overflow-hidden flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 bg-nv-green text-black font-mono text-[10px] font-bold uppercase">Computer Vision</span>
+                                    <span class="font-mono text-[11px] text-gray-400">Feb – Sep 2026</span>
+                                </div>
+                                <div class="bg-black/90 border border-nv-border p-3 rounded-[2px] font-mono text-[11px] text-gray-300">
+                                    <div class="flex justify-between text-nv-green mb-1">
+                                        <span>OpenCV::CIELAB + WhiteBalance</span>
+                                        <span>PARALLEL</span>
+                                    </div>
+                                    <p class="text-gray-400 truncate">Java OOP + Volume &amp; Price Calculator</p>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="font-mono text-xs font-semibold text-nv-green uppercase">
+                                    Proyek Skripsi UNIKOM
+                                </p>
+                                <h3 class="mt-1.5 font-display text-2xl font-bold text-white group-hover:text-nv-green transition-colors">
+                                    Aplikasi Android Deteksi Warna Cat Kendaraan
+                                </h3>
+                                <p class="mt-3 text-sm text-nv-text leading-relaxed">
+                                    Mengembangkan aplikasi Android berorientasi objek (OOP) menggunakan <strong>Java dan OpenCV</strong> dengan penerapan <em>parallel processing</em> untuk kecepatan pemrosesan sistem, fitur kalkulasi harga &amp; volume cat, serta penyusunan buku panduan manual.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 px-6 pb-6 pt-2">
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">Java OOP</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">OpenCV</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">Parallel Processing</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-nv-green transition-colors no-print">
+                                Buka Studi Kasus
+                                <span class="text-nv-green font-extrabold transition-transform group-hover:translate-x-1">&gt;</span>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Platform Web Edukasi LatihHobi -->
+                    <article data-categories="fullstack" onclick="openCaseStudy('latihhobi')" style="transition-delay: 200ms;" class="reveal-up project-card nv-card cursor-pointer overflow-hidden flex flex-col justify-between group">
+                        <div class="relative z-10">
+                            <div class="h-44 bg-[#111111] border-b border-nv-border p-5 relative overflow-hidden flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 bg-nv-green text-black font-mono text-[10px] font-bold uppercase">Production Web</span>
+                                    <span class="font-mono text-[11px] text-gray-400">Sep 2025</span>
+                                </div>
+                                <div class="bg-black/90 border border-nv-border p-3 rounded-[2px] font-mono text-[11px] text-gray-300">
+                                    <div class="flex justify-between text-nv-green mb-1">
+                                        <span>POST /api/whatsapp/notify</span>
+                                        <span>200 OK</span>
+                                    </div>
+                                    <p class="text-gray-400 truncate">Laravel Cart + Business Report Engine</p>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <p class="font-mono text-xs font-semibold text-nv-green uppercase">
+                                    PT Teknologi Solusi Pendidikan
+                                </p>
+                                <h3 class="mt-1.5 font-display text-2xl font-bold text-white group-hover:text-nv-green transition-colors">
+                                    Platform Web Edukasi LatihHobi
+                                </h3>
+                                <p class="mt-3 text-sm text-nv-text leading-relaxed">
+                                    Mengembangkan dan memelihara fitur <em>front-end</em> maupun <em>back-end</em> berbasis <strong>Laravel</strong>, melakukan <em>troubleshooting</em> dan <em>bug fixing</em> pada fitur pelaporan &amp; keranjang belanja, serta integrasi otomatis <strong>WhatsApp API</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 px-6 pb-6 pt-2">
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">PHP Laravel</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">MySQL</span>
+                                <span class="px-2.5 py-0.5 bg-black border border-nv-border text-gray-300 font-mono text-[11px]">WhatsApp API</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-nv-green transition-colors no-print">
+                                Buka Studi Kasus
+                                <span class="text-nv-green font-extrabold transition-transform group-hover:translate-x-1">&gt;</span>
+                            </span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- NVIDIA Bottom Green Carousel Progress Bar -->
+                <div class="mt-8 w-full h-1 bg-[#262626] overflow-hidden no-print">
+                    <div id="projects-progress-bar" class="h-full bg-nv-green transition-all duration-300 shadow-[0_0_10px_#76b900]" style="width: 33.33%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Tech Stack & Keterampilan Teknis Section -->
+        <section id="teknologi" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0a0a0a] border-b border-nv-border">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-1">TECHNICAL CAPABILITIES</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                            Keterampilan Teknis &amp; Pendukung
+                        </h2>
+                    </div>
+                    <p class="text-sm text-nv-text max-w-md">
+                        Penguasaan pengembangan back-end, perancangan basis data relasional, antarmuka front-end, serta kualitas kode.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 01: Back-End & API -->
+                    <div class="reveal-left nv-card border-t-2 border-t-nv-green p-6 sm:p-8">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">01 // BACK-END &amp; API</span>
+                                <span class="font-mono text-xs text-gray-500">SERVER-SIDE</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-white">Pengembangan Back-End &amp; API</h3>
+                            <p class="mt-2 text-sm text-nv-text leading-relaxed">
+                                Perancangan &amp; integrasi RESTful API, pemrosesan Webhook, serta implementasi autentikasi &amp; validasi sisi server.
+                            </p>
+                            <div class="mt-5 flex flex-wrap gap-2">
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">PHP (Laravel)</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Python (Flask)</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Java (Spring Boot)</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">RESTful API</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Webhook</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Autentikasi &amp; Validasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02: Basis Data & Arsitektur -->
+                    <div class="reveal-right nv-card border-t-2 border-t-nv-green p-6 sm:p-8">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">02 // DATABASE &amp; OOP</span>
+                                <span class="font-mono text-xs text-gray-500">RELATIONAL SQL</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-white">Basis Data &amp; Arsitektur</h3>
+                            <p class="mt-2 text-sm text-nv-text leading-relaxed">
+                                Perancangan skema relasional yang terstruktur serta penerapan Pemrograman Berorientasi Objek (OOP).
+                            </p>
+                            <div class="mt-5 flex flex-wrap gap-2">
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">PostgreSQL</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">MySQL</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Microsoft SQL Server</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Oracle SQL</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Skema Relasional</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">OOP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 03: Pengembangan Front-End -->
+                    <div class="reveal-left nv-card border-t-2 border-t-nv-green p-6 sm:p-8" style="transition-delay: 100ms;">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">03 // FRONT-END UI</span>
+                                <span class="font-mono text-xs text-gray-500">CLIENT-SIDE</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-white">Pengembangan Front-End</h3>
+                            <p class="mt-2 text-sm text-nv-text leading-relaxed">
+                                Pembangunan antarmuka responsif dan interaktif untuk integrasi serta konsumsi layanan REST API.
+                            </p>
+                            <div class="mt-5 flex flex-wrap gap-2">
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">React.js</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">JavaScript</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">HTML5</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">CSS3</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">jQuery</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Konsumsi REST API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04: Tools, Kualitas Kode & Soft Skills -->
+                    <div class="reveal-right nv-card border-t-2 border-t-nv-green p-6 sm:p-8" style="transition-delay: 100ms;">
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">04 // TOOLS &amp; SOFT SKILLS</span>
+                                <span class="font-mono text-xs text-gray-500">WORKFLOW</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-white">Tools, Kualitas Kode &amp; Bahasa</h3>
+                            <p class="mt-2 text-sm text-nv-text leading-relaxed">
+                                Pengelolaan versi kode, debugging, penyusunan dokumentasi teknis, serta kemampuan komunikasi dan kemandirian tinggi.
+                            </p>
+                            <div class="mt-5 flex flex-wrap gap-2">
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Git &amp; GitHub</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">VS Code &amp; NetBeans</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Android Studio</span>
+                                <span class="tech-tag px-3 py-1.5 bg-black border border-nv-border text-white font-mono text-xs">Debugging &amp; Docs</span>
+                                <span class="px-3 py-1.5 bg-black border border-nv-border text-nv-green font-mono text-xs">Bahasa Inggris (TOEFL: 410)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7.5 Animated Skill Proficiency Bars Section -->
+        <section class="py-14 sm:py-20 px-4 sm:px-6 bg-black border-b border-nv-border dot-grid-bg">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="reveal-up mb-10">
+                    <p class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-1">PROFICIENCY INDEX</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                        Tingkat Penguasaan Teknologi
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-2" id="skill-bars-container">
+                    <!-- Back-End -->
+                    <div class="reveal-left" style="transition-delay:0ms">
+                        <p class="font-mono text-xs text-nv-green uppercase tracking-wider mb-4 mt-4">// BACK-END</p>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">PHP (Laravel)</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Python (Flask)</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Java (Spring Boot / Android)</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">RESTful API & Webhook</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+                        </div>
+                    </div>
+                    <!-- Database -->
+                    <div class="reveal-right" style="transition-delay:100ms">
+                        <p class="font-mono text-xs text-nv-green uppercase tracking-wider mb-4 mt-4">// DATABASE</p>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">PostgreSQL & MySQL</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="86"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Microsoft SQL Server</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Oracle SQL</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">OOP & Schema Design</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="84"></div></div>
+                        </div>
+                    </div>
+                    <!-- Front-End -->
+                    <div class="reveal-left" style="transition-delay:200ms">
+                        <p class="font-mono text-xs text-nv-green uppercase tracking-wider mb-4 mt-4">// FRONT-END</p>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">React.js</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">JavaScript / HTML5 / CSS3</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">jQuery</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="72"></div></div>
+                        </div>
+                    </div>
+                    <!-- Tools -->
+                    <div class="reveal-right" style="transition-delay:300ms">
+                        <p class="font-mono text-xs text-nv-green uppercase tracking-wider mb-4 mt-4">// TOOLS & DEVOPS</p>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Git & GitHub</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">OpenCV (Computer Vision)</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+                        </div>
+                        <div class="skill-bar-wrapper">
+                            <div class="flex justify-between mb-1.5"><span class="font-mono text-xs text-white">Android Studio</span><span class="font-mono text-xs text-nv-green skill-pct">0%</span></div>
+                            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Dedicated Interactive Curriculum Vitae (CV) Preview & Download Section -->
+        <section id="cv-section" class="py-16 sm:py-24 px-4 sm:px-6 bg-black border-b border-nv-border">
+            <div class="max-w-[1280px] mx-auto">
+                <!-- Section Header with Instant PDF Download & Print Preview Buttons -->
+                <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-1">CURRICULUM VITAE // VERIFIED RECORD</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                            Curriculum Vitae &amp; Ringkasan Kualifikasi
+                        </h2>
+                        <p class="mt-2 text-sm text-nv-text max-w-2xl">
+                            Pratinjau lengkap riwayat pendidikan, pengalaman kerja &amp; magang, organisasi, serta sertifikasi resmi. Unduh salinan PDF langsung melalui tombol di samping.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 no-print">
+                        <button onclick="downloadCVPDF()" type="button" class="nv-btn-primary px-6 py-3 text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Unduh CV (PDF)</span>
+                        </button>
+                        <button onclick="openCVPreviewModal()" type="button" class="px-5 py-3 bg-[#1a1a1a] hover:bg-[#242424] border border-nv-border hover:border-nv-green text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] transition-colors inline-flex items-center gap-2">
+                            <svg class="w-4 h-4 text-nv-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <span>Pratinjau Dokumen CV</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Structured CV Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Column: Education, Certifications & Organization (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Education Card -->
+                        <div class="reveal-left nv-card border-l-4 border-l-nv-green p-6">
+                            <div class="relative z-10">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">PENDIDIKAN</span>
+                                <h3 class="mt-2 font-display text-xl font-bold text-white">
+                                    Sarjana Teknik Informatika (S1)
+                                </h3>
+                                <p class="text-sm font-semibold text-gray-300 mt-0.5">
+                                    Universitas Komputer Indonesia (UNIKOM)
+                                </p>
+                                <div class="mt-3 flex items-center justify-between text-xs font-mono text-gray-400 border-t border-nv-border pt-3">
+                                    <span>Okt 2022 – Okt 2026</span>
+                                    <span class="text-nv-green font-bold">IPK: 2.94 / 4.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Certifications Card -->
+                        <div class="reveal-left nv-card border-l-4 border-l-nv-green p-6" style="transition-delay: 100ms;">
+                            <div class="relative z-10">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">SERTIFIKASI RESMI</span>
+                                <div class="mt-3 space-y-4">
+                                    <div class="border-b border-nv-border pb-3">
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="font-display text-base font-bold text-white">Sertifikasi BNSP Pengembang Web</h4>
+                                            <span class="font-mono text-[11px] text-nv-green">Agu 2026</span>
+                                        </div>
+                                        <p class="text-xs text-gray-400 mt-0.5">Web Developer — LSP Informatika</p>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="font-display text-base font-bold text-white">Gemini Certified - University Student</h4>
+                                            <span class="font-mono text-[11px] text-nv-green">Agu 2026</span>
+                                        </div>
+                                        <p class="text-xs text-gray-400 mt-0.5">Google for Education</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Organization & Soft Skills Card -->
+                        <div class="reveal-left nv-card border-l-4 border-l-nv-green p-6" style="transition-delay: 200ms;">
+                            <div class="relative z-10">
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">ORGANISASI &amp; BAHASA</span>
+                                <h4 class="mt-2 font-display text-base font-bold text-white">
+                                    Himpunan Mahasiswa Teknik Informatika (HMIF) UNIKOM
+                                </h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Koordinator Logistik &amp; Anggota • 2023 – 2025</p>
+
+                                <div class="mt-4 pt-3 border-t border-nv-border space-y-1.5 text-xs text-nv-text">
+                                    <p><strong class="text-white">Soft Skills:</strong> Inisiatif &amp; Kemandirian (Ownership), Berpikir Kritis, Kerja Tim</p>
+                                    <p><strong class="text-white">Bahasa:</strong> Bahasa Indonesia (Native), Bahasa Inggris (TOEFL: 410)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Work Experience & Internship (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Experience 1: LatihHobi -->
+                        <div class="reveal-right nv-card border-t-2 border-t-nv-green p-6 sm:p-7">
+                            <div class="relative z-10">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-0.5 bg-nv-green text-black font-mono text-[11px] font-bold uppercase">Pengalaman Magang</span>
+                                    <span class="font-mono text-xs text-gray-400">September 2025 (1 bulan)</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                    Peserta Magang Web Developer
+                                </h3>
+                                <p class="text-sm font-semibold text-nv-green mt-0.5">
+                                    PT Teknologi Solusi Pendidikan (LatihHobi)
+                                </p>
+                                <ul class="mt-4 space-y-2.5 text-sm text-nv-text list-disc list-inside leading-relaxed">
+                                    <li>Mengembangkan dan memelihara fitur <em>front-end</em> maupun <em>back-end</em> pada modul aplikasi web berbasis Laravel sesuai kebutuhan bisnis.</li>
+                                    <li>Melakukan <em>troubleshooting</em> dan <em>bug fixing</em> untuk menjaga keandalan serta performa sistem pada fitur pelaporan dan keranjang belanja.</li>
+                                    <li>Mengintegrasikan layanan komunikasi/notifikasi otomatis menggunakan WhatsApp API serta menyusun dokumentasi teknis fitur.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience 2: Paint Colour Bandung -->
+                        <div class="reveal-right nv-card border-t-2 border-t-nv-green p-6 sm:p-7" style="transition-delay: 120ms;">
+                            <div class="relative z-10">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-0.5 bg-nv-green/20 border border-nv-green/50 text-nv-green font-mono text-[11px] font-bold uppercase">Pengalaman Kerja</span>
+                                    <span class="font-mono text-xs text-gray-400">2022 – 2024</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                    Admin E-Commerce &amp; Editor Foto Produk
+                                </h3>
+                                <p class="text-sm font-semibold text-nv-green mt-0.5">
+                                    Paint Colour Bandung • <span class="text-gray-400 font-normal">Jl. Pungkur No. 19, Bandung, Jawa Barat</span>
+                                </p>
+                                <ul class="mt-4 space-y-2.5 text-sm text-nv-text list-disc list-inside leading-relaxed">
+                                    <li>Mengelola operasional katalog digital pada platform Tokopedia, Shopee, dan Lazada, meliputi penambahan, pembaruan data, serta penyuntingan visual produk secara teliti.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Quick Download Banner Inside CV Section -->
+                        <div class="reveal-right nv-card bg-[#111111] border border-nv-green/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print" style="transition-delay: 220ms;">
+                            <div class="relative z-10">
+                                <p class="font-mono text-xs text-nv-green font-bold uppercase">FILE SIAP UNDUH (A4 FORMAT)</p>
+                                <p class="text-sm text-white font-semibold mt-0.5">CV_Josafat_Pardamean_Pakpahan.pdf</p>
+                            </div>
+                            <button onclick="downloadCVPDF()" type="button" class="relative z-10 nv-btn-primary px-5 py-2.5 text-xs uppercase tracking-wider shrink-0">
+                                Unduh Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Contact Bar & Footer -->
+    <footer id="kontak" class="bg-[#080808] text-white pt-16 pb-12 px-4 sm:px-6">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="reveal-up bg-[#111111] border border-nv-border hover:border-nv-green/60 transition-colors p-6 sm:p-10 rounded-[2px] flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12">
+                <div>
+                    <p class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">CONNECT &amp; RECRUIT</p>
+                    <h2 class="mt-1 font-display text-2xl sm:text-4xl font-bold text-white">
+                        Siap Berkontribusi dalam Tim Engineering Anda
+                    </h2>
+                    <p class="mt-2 text-sm text-nv-text max-w-2xl">
+                        Terbuka untuk peluang karir penuh waktu pada posisi Back-End Developer, Full-Stack Developer, maupun Software Engineer.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 no-print shrink-0">
+                    <button onclick="downloadCVPDF()" type="button" class="nv-btn-primary px-6 py-3.5 text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh CV (PDF)</span>
+                    </button>
+                    <button onclick="copyEmailAddress()" type="button" class="px-5 py-3.5 bg-[#1a1a1a] hover:bg-[#242424] border border-nv-border hover:border-nv-green text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] transition-colors">
+                        Salin Email
+                    </button>
+                    <a href="https://wa.me/6287827850706" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 bg-[#1a1a1a] hover:bg-[#242424] border border-nv-border hover:border-nv-green text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] transition-colors">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4-Column Contact Directory -->
+            <div class="reveal-up grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-10 border-b border-nv-border text-sm">
+                <div>
+                    <p class="font-display font-bold text-base text-white border-b border-nv-border pb-2 mb-3">Email</p>
+                    <a href="mailto:josafatperdamaianpakpahan@gmail.com" class="text-nv-text hover:text-nv-green transition-colors break-all text-xs font-mono">
+                        josafatperdamaianpakpahan@gmail.com
+                    </a>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-base text-white border-b border-nv-border pb-2 mb-3">Telepon / WhatsApp</p>
+                    <a href="https://wa.me/6287827850706" target="_blank" rel="noopener noreferrer" class="text-nv-text hover:text-nv-green transition-colors text-xs font-mono">
+                        +62 878 2785 0706
+                    </a>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-base text-white border-b border-nv-border pb-2 mb-3">LinkedIn &amp; GitHub</p>
+                    <div class="space-y-1.5 text-xs font-mono">
+                        <a href="https://www.linkedin.com/in/josafat-pardamean-p-6486ab3b5" target="_blank" rel="noopener noreferrer" class="block text-nv-text hover:text-nv-green transition-colors break-all">
+                            linkedin.com/in/josafat-pardamean-p-6486ab3b5
+                        </a>
+                        <a href="https://github.com/joesafat123" target="_blank" rel="noopener noreferrer" class="block text-nv-text hover:text-nv-green transition-colors">
+                            github.com/joesafat123
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-base text-white border-b border-nv-border pb-2 mb-3">Alamat</p>
+                    <p class="text-nv-text text-xs font-mono">
+                        Jl. Sarijadi Blok 18 No.136, Bandung, Jawa Barat
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-4 bg-nv-green inline-block"></span>
+                    <span class="font-display font-bold text-white tracking-[0.12em]">JOSAFAT PARDAMEAN PAKPAHAN</span>
+                </div>
+                <p>© 2026 Josafat Pardamean Pakpahan. Full-Stack &amp; Back-End Software Engineer.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button with Circular SVG Progress Ring -->
+    <button id="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" type="button" aria-label="Kembali ke Atas" class="fixed bottom-6 right-6 z-40 w-12 h-12 bg-[#111111] hover:bg-[#1a1a1a] text-white rounded-full shadow-2xl flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 no-print group">
+        <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="21" stroke="#262626" stroke-width="2.5" fill="none"/>
+            <circle id="btt-progress-circle" cx="24" cy="24" r="21" stroke="#76b900" stroke-width="2.5" fill="none" stroke-dasharray="131.95" stroke-dashoffset="131.95" stroke-linecap="square"/>
+        </svg>
+        <svg class="w-4 h-4 absolute text-nv-green group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <!-- Case Study Detail Modal -->
+    <div id="case-study-modal" class="nv-modal-backdrop fixed inset-0 z-50 hidden opacity-0 items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
+        <div id="case-study-panel" class="nv-modal-panel bg-[#141414] border border-nv-green/70 rounded-[2px] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-white opacity-0 scale-95">
+            <div class="flex items-start justify-between gap-4 border-b border-nv-border pb-4">
+                <div>
+                    <p id="cs-eyebrow" class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green">Kategori</p>
+                    <h3 id="cs-title" class="mt-1 font-display text-2xl sm:text-3xl font-bold text-white">Judul Proyek</h3>
+                    <p id="cs-meta" class="mt-0.5 font-mono text-xs text-gray-400">Peran &amp; Tahun</p>
+                </div>
+                <button onclick="closeCaseStudy()" type="button" aria-label="Tutup" class="w-9 h-9 bg-black hover:bg-nv-green hover:text-black border border-nv-border text-white flex items-center justify-center rounded-[2px] transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-5 text-sm text-nv-text leading-relaxed">
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-1.5">Tantangan &amp; Kebutuhan Sistem</h4>
+                    <p id="cs-problem"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-2">Arsitektur &amp; Solusi Teknis</h4>
+                    <ul id="cs-highlights" class="space-y-2 list-disc list-inside"></ul>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-nv-green mb-2">Technology Stack</h4>
+                    <div id="cs-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-nv-border flex items-center justify-between">
+                <a href="https://github.com/joesafat123" target="_blank" rel="noopener noreferrer" class="nv-btn-primary px-5 py-2.5 text-xs uppercase tracking-wider">
+                    Lihat GitHub
+                </a>
+                <button onclick="closeCaseStudy()" type="button" class="px-5 py-2.5 bg-black hover:bg-[#222222] border border-nv-border text-white text-xs font-bold uppercase tracking-wider rounded-[2px] transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CV Full Document Preview Modal (A4 Styled Sheet + Direct Download) -->
+    <div id="cv-preview-modal" class="nv-modal-backdrop fixed inset-0 z-50 hidden opacity-0 items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
+        <div id="cv-preview-panel" class="nv-modal-panel bg-[#141414] border border-nv-green/70 rounded-[2px] max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl relative text-white opacity-0 scale-95">
+            <!-- Modal Top Action Bar -->
+            <div class="px-5 py-3.5 bg-[#0e0e0e] border-b border-nv-border flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 bg-nv-green inline-block"></span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-white">CV_Josafat_Pardamean_Pakpahan.pdf</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="downloadCVPDF()" type="button" class="nv-btn-primary px-4 py-2 text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh PDF</span>
+                    </button>
+                    <button onclick="closeCVPreviewModal()" type="button" aria-label="Tutup Pratinjau CV" class="w-8 h-8 bg-black hover:bg-nv-green hover:text-black border border-nv-border text-white flex items-center justify-center rounded-[2px] transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Crisp A4 White Document Preview -->
+            <div class="overflow-y-auto p-4 sm:p-8 bg-[#090909]">
+                <div class="bg-white text-gray-900 max-w-[780px] mx-auto p-6 sm:p-10 shadow-2xl font-sans text-xs sm:text-[13px] leading-relaxed">
+                    <div class="border-b-2 border-gray-900 pb-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900">JOSAFAT PARDAMEAN PAKPAHAN</h3>
+                        <p class="text-gray-700 mt-1">Jl. Sarijadi Blok 18 No.136, Bandung, Jawa Barat</p>
+                        <p class="text-gray-700">+62 878 2785 0706 | josafatperdamaianpakpahan@gmail.com | www.linkedin.com/in/josafat-pardamean-p-6486ab3b5</p>
+                    </div>
+
+                    <p class="text-gray-800 text-justify mb-4">
+                        Lulusan Teknik Informatika Universitas Komputer Indonesia (UNIKOM) dengan fokus pengembangan Back-End dan Full-Stack (PostgreSQL, Laravel, Python, Java, React.js) serta perancangan RESTful API. Terbiasa bekerja secara mandiri dengan inisiatif tinggi dalam menggali kebutuhan sistem, memecahkan masalah secara analitis (problem solving), mengintegrasikan API pihak ketiga (payment gateway &amp; WhatsApp API), serta membangun antarmuka front-end untuk konsumsi API. Tersertifikasi BNSP Web Developer.
+                    </p>
+
+                    <div class="mb-4">
+                        <h4 class="font-bold text-gray-900 uppercase border-b border-gray-400 pb-0.5 mb-1.5">PENDIDIKAN</h4>
+                        <div class="flex justify-between font-semibold text-gray-900">
+                            <span>Sarjana Teknik Informatika, Universitas Komputer Indonesia (UNIKOM)</span>
+                            <span>Okt 2022 – Okt 2026</span>
+                        </div>
+                        <p class="text-gray-700">IPK: 2.94/4.00</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-bold text-gray-900 uppercase border-b border-gray-400 pb-0.5 mb-1.5">KETERAMPILAN TEKNIS &amp; PENDUKUNG</h4>
+                        <ul class="space-y-1 text-gray-800">
+                            <li><strong>Pengembangan Back-End &amp; API:</strong> PHP (Laravel), Python (Flask), Java (Spring Boot), Perancangan &amp; Integrasi RESTful API, Webhook, Autentikasi &amp; Validasi Sisi Server</li>
+                            <li><strong>Basis Data &amp; Arsitektur:</strong> PostgreSQL, MySQL, Microsoft SQL Server, Oracle SQL, Perancangan Skema Relasional, Pemrograman Berorientasi Objek (OOP)</li>
+                            <li><strong>Pengembangan Front-End:</strong> React.js, JavaScript, HTML5, CSS3, jQuery, Integrasi &amp; Konsumsi REST API</li>
+                            <li><strong>Tools &amp; Kualitas Kode:</strong> Git, GitHub, Visual Studio Code, NetBeans, Android Studio, Problem Solving, Debugging &amp; Penyusunan Dokumentasi Teknis</li>
+                            <li><strong>Soft Skills &amp; Bahasa:</strong> Inisiatif &amp; Kemandirian (Ownership), Berpikir Kritis, Kerja Tim, Bahasa Indonesia (Native), Bahasa Inggris (TOEFL: 410)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-bold text-gray-900 uppercase border-b border-gray-400 pb-0.5 mb-1.5">PENGALAMAN KERJA &amp; MAGANG</h4>
+                        <div class="mb-2.5">
+                            <div class="flex justify-between font-semibold text-gray-900">
+                                <span>Peserta Magang Web Developer - PT Teknologi Solusi Pendidikan (LatihHobi)</span>
+                                <span>September 2025 (1 bulan)</span>
+                            </div>
+                            <ul class="list-disc list-inside text-gray-800 mt-1 space-y-0.5">
+                                <li>Mengembangkan dan memelihara fitur front-end maupun back-end pada modul aplikasi web berbasis Laravel sesuai kebutuhan bisnis.</li>
+                                <li>Melakukan troubleshooting dan bug fixing untuk menjaga keandalan serta performa sistem pada fitur pelaporan dan keranjang belanja.</li>
+                                <li>Mengintegrasikan layanan komunikasi/notifikasi otomatis menggunakan WhatsApp API serta menyusun dokumentasi teknis fitur.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold text-gray-900">
+                                <span>Admin E-Commerce &amp; Editor Foto Produk — Paint Colour Bandung</span>
+                                <span>2022 – 2024</span>
+                            </div>
+                            <p class="text-gray-600 text-xs">Jl. Pungkur No. 19, Bandung, Jawa Barat</p>
+                            <ul class="list-disc list-inside text-gray-800 mt-1">
+                                <li>Mengelola operasional katalog digital pada platform Tokopedia, Shopee, dan Lazada, meliputi penambahan, pembaruan data, serta penyuntingan visual produk secara teliti.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h4 class="font-bold text-gray-900 uppercase border-b border-gray-400 pb-0.5 mb-1.5">PROJEK PENGEMBANGAN PERANGKAT LUNAK</h4>
+                        <div class="mb-2.5">
+                            <div class="flex justify-between font-semibold text-gray-900">
+                                <span>Website E-Commerce Full-Stack dengan Integrasi Payment Gateway Midtrans</span>
+                                <span>2026</span>
+                            </div>
+                            <ul class="list-disc list-inside text-gray-800 mt-1 space-y-0.5">
+                                <li>Merancang arsitektur back-end (Laravel) dan basis data relasional PostgreSQL serta MySQL untuk mengelola alur transaksi, autentikasi pengguna, dan validasi data sisi server.</li>
+                                <li>Membangun RESTful API dan mengintegrasikan payment gateway Midtrans melalui webhook otomatis untuk pembaruan status pembayaran secara real-time.</li>
+                                <li>Mengembangkan antarmuka front-end menggunakan React.js, JavaScript, HTML5, CSS3 untuk mengonsumsi API layanan dan mengelola kode sumber dengan Git/GitHub.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold text-gray-900">
+                                <span>Aplikasi Android Deteksi Warna Cat Kendaraan (Skripsi)</span>
+                                <span>Feb – Sep 2026</span>
+                            </div>
+                            <ul class="list-disc list-inside text-gray-800 mt-1 space-y-0.5">
+                                <li>Mengembangkan aplikasi Android berorientasi objek (OOP) menggunakan Java dan OpenCV dengan penerapan parallel processing untuk meningkatkan kecepatan serta performa pemrosesan sistem.</li>
+                                <li>Menambahkan fitur kalkulasi harga dan volume cat serta menyusun buku panduan manual penggunaan sistem.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-900 uppercase border-b border-gray-400 pb-0.5 mb-1.5">PENGALAMAN ORGANISASI &amp; SERTIFIKASI</h4>
+                        <ul class="space-y-1 text-gray-800">
+                            <li class="flex justify-between"><span><strong>Himpunan Mahasiswa Teknik Informatika (HMIF) UNIKOM</strong> - Koordinator Logistik &amp; Anggota</span><span>2023 – 2025</span></li>
+                            <li class="flex justify-between"><span><strong>Sertifikasi BNSP</strong> — Pengembang Web (Web Developer), LSP Informatika</span><span>Agustus 2026</span></li>
+                            <li class="flex justify-between"><span><strong>Gemini Certified</strong> — University Student, Google for Education</span><span>Agustus 2026</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Animation Scripts -->
+    <script>
+    // ==========================================
+    // A. PAGE LOADER
+    // ==========================================
+    const loaderTexts = [
+        'Initializing Portfolio...',
+        'Loading Tech Stack...',
+        'Rendering Components...',
+        'Ready.'
+    ];
+    const loaderEl = document.getElementById('page-loader');
+    const loaderTextEl = document.getElementById('loader-text');
+    let ltIdx = 0;
+    const ltInterval = setInterval(() => {
+        ltIdx++;
+        if (ltIdx < loaderTexts.length) loaderTextEl.textContent = loaderTexts[ltIdx];
+    }, 350);
+    setTimeout(() => {
+        clearInterval(ltInterval);
+        loaderEl.classList.add('fade-out');
+        setTimeout(() => { loaderEl.style.display = 'none'; }, 500);
+    }, 1500);
+
+    // ==========================================
+    // B. CUSTOM MAGNETIC CURSOR (desktop only)
+    // ==========================================
+    if (window.innerWidth > 768) {
+        const cursor = document.getElementById('custom-cursor');
+        const follower = document.getElementById('cursor-follower');
+        let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX - 6 + 'px';
+            cursor.style.top = mouseY - 6 + 'px';
+        });
+
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.12;
+            followerY += (mouseY - followerY) * 0.12;
+            follower.style.left = followerX - 18 + 'px';
+            follower.style.top = followerY - 18 + 'px';
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        document.querySelectorAll('a, button, .nv-card, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2.5)';
+                follower.style.width = '56px';
+                follower.style.height = '56px';
+                follower.style.borderColor = 'rgba(118,185,0,0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.width = '36px';
+                follower.style.height = '36px';
+                follower.style.borderColor = 'rgba(118,185,0,0.5)';
+            });
+        });
+    }
+
+    // ==========================================
+    // C. TYPEWRITER EFFECT for Hero Subtitle
+    // ==========================================
+    const typewriterEl = document.getElementById('typewriter-text');
+    const phrases = [
+        'Full-Stack Software Engineer',
+        'Back-End Developer',
+        'RESTful API Architect',
+        'Laravel & React.js Developer',
+        'BNSP Certified Web Developer'
+    ];
+    let phrIdx = 0, charIdx = 0, isDeleting = false;
+
+    function runTypewriter() {
+        const current = phrases[phrIdx];
+        if (!isDeleting) {
+            typewriterEl.textContent = current.slice(0, ++charIdx);
+            if (charIdx === current.length) {
+                isDeleting = true;
+                setTimeout(runTypewriter, 2000);
+                return;
+            }
+        } else {
+            typewriterEl.textContent = current.slice(0, --charIdx);
+            if (charIdx === 0) {
+                isDeleting = false;
+                phrIdx = (phrIdx + 1) % phrases.length;
+            }
+        }
+        setTimeout(runTypewriter, isDeleting ? 45 : 75);
+    }
+    setTimeout(runTypewriter, 1800);
+
+    // ==========================================
+    // D. MATRIX RAIN CANVAS
+    // ==========================================
+    (function initMatrix() {
+        const canvas = document.getElementById('matrix-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        function resizeMatrix() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeMatrix();
+        window.addEventListener('resize', resizeMatrix);
+
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ01010011101ABCDEF<>/{}[]()';
+        const fontSize = 13;
+        let columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#76b900';
+            ctx.font = fontSize + 'px JetBrains Mono, monospace';
+            ctx.globalAlpha = 0.35;
+
+            columns = Math.floor(canvas.width / fontSize);
+            while (drops.length < columns) drops.push(1);
+
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+            ctx.globalAlpha = 1;
+        }
+        setInterval(drawMatrix, 60);
+    })();
+
+    // ==========================================
+    // E. FLOATING PARTICLES in Hero
+    // ==========================================
+    (function initParticles() {
+        const container = document.getElementById('particles-container');
+        if (!container) return;
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 3 + 1;
+            const duration = Math.random() * 12 + 8;
+            const delay = Math.random() * 5;
+            const startX = Math.random() * 100;
+
+            p.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${startX}%;
+                animation-duration: ${duration}s;
+                animation-delay: ${delay}s;
+                opacity: 0;
+            `;
+            container.appendChild(p);
+            setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, (duration + delay) * 1000 + 1000);
+        }
+
+        for (let i = 0; i < 25; i++) createParticle();
+        setInterval(createParticle, 600);
+    })();
+
+    // ==========================================
+    // F. ANIMATED SKILL BARS (IntersectionObserver)
+    // ==========================================
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const container = entry.target;
+            const bars = container.querySelectorAll('.skill-bar-fill');
+            const pcts = container.querySelectorAll('.skill-pct');
+
+            bars.forEach((bar, i) => {
+                const targetWidth = parseInt(bar.dataset.width);
+                setTimeout(() => {
+                    bar.style.width = targetWidth + '%';
+                    if (pcts[i]) {
+                        let count = 0;
+                        const inc = setInterval(() => {
+                            count = Math.min(count + 2, targetWidth);
+                            pcts[i].textContent = count + '%';
+                            if (count >= targetWidth) clearInterval(inc);
+                        }, 20);
+                    }
+                }, i * 120);
+            });
+            skillObserver.unobserve(container);
+        });
+    }, { threshold: 0.3 });
+
+    const skillContainer = document.getElementById('skill-bars-container');
+    if (skillContainer) skillObserver.observe(skillContainer);
+
+    // ==========================================
+    // G. GSAP SCROLL ANIMATIONS (enhanced)
+    // ==========================================
+    if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Stagger animation for project cards
+        gsap.utils.toArray('.project-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
+                y: 50,
+                opacity: 0,
+                duration: 0.7,
+                delay: i * 0.12,
+                ease: 'power3.out'
+            });
+        });
+
+        // Tech section header reveal
+        gsap.from('#teknologi h2', {
+            scrollTrigger: { trigger: '#teknologi', start: 'top 70%' },
+            x: -40,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+
+        // Footer CTA parallax
+        gsap.to('#kontak .reveal-up', {
+            scrollTrigger: { trigger: '#kontak', start: 'top bottom', end: 'bottom top', scrub: true },
+            y: -20,
+            ease: 'none'
+        });
+    }
+
+    // ==========================================
+    // H. ANIMATED SECTION NUMBER COUNTERS (enhanced)
+    // ==========================================
+    function enhancedCounter(el, target, decimals, duration = 1800) {
+        const start = performance.now();
+        function update(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = eased * target;
+            el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
+            if (progress < 1) requestAnimationFrame(update);
+            else el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+        }
+        requestAnimationFrame(update);
+    }
+    </script>
+
+    <!-- Vanilla JavaScript: Canvas Neural Network, Scrollspy, Scroll-Reveal, Counters, 3D Tilt, Modals & jsPDF Generator -->
+    <script>
+        // ==========================================
+        // 1. CLIENT-SIDE A4 CV PDF DOWNLOAD GENERATOR (jsPDF)
+        // ==========================================
+        function downloadCVPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast('Membuka pratinjau cetak CV...');
+                window.print();
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const marginX = 15;
+            const pageWidth = 210;
+            const contentWidth = pageWidth - marginX * 2;
+            let y = 16;
+
+            function addWrappedText(text, x, currentY, maxWidth, lineHeight, fontStyle = 'normal', fontSize = 9.2, color = [30, 30, 30]) {
+                doc.setFont('helvetica', fontStyle);
+                doc.setFontSize(fontSize);
+                doc.setTextColor(color[0], color[1], color[2]);
+                const lines = doc.splitTextToSize(text, maxWidth);
+                doc.text(lines, x, currentY);
+                return currentY + lines.length * lineHeight;
+            }
+
+            function addSectionHeader(title, currentY) {
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.setTextColor(15, 23, 42);
+                doc.text(title, marginX, currentY);
+                doc.setDrawColor(60, 60, 60);
+                doc.setLineWidth(0.35);
+                doc.line(marginX, currentY + 1.5, pageWidth - marginX, currentY + 1.5);
+                return currentY + 5.5;
+            }
+
+            // Header Name & Contact
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.setTextColor(0, 0, 0);
+            doc.text('JOSAFAT PARDAMEAN PAKPAHAN', marginX, y);
+            y += 5;
+
+            y = addWrappedText(
+                'Jl. Sarijadi Blok 18 No.136, Bandung, Jawa Barat',
+                marginX, y, contentWidth, 4.2, 'normal', 9, [55, 65, 81]
+            );
+            y = addWrappedText(
+                '+62 878 2785 0706 | josafatperdamaianpakpahan@gmail.com | www.linkedin.com/in/josafat-pardamean-p-6486ab3b5',
+                marginX, y, contentWidth, 4.2, 'normal', 8.8, [55, 65, 81]
+            );
+
+            doc.setDrawColor(0, 0, 0);
+            doc.setLineWidth(0.6);
+            doc.line(marginX, y + 1, pageWidth - marginX, y + 1);
+            y += 5.5;
+
+            // Professional Summary
+            y = addWrappedText(
+                'Lulusan Teknik Informatika Universitas Komputer Indonesia (UNIKOM) dengan fokus pengembangan Back-End dan Full-Stack (PostgreSQL, Laravel, Python, Java, React.js) serta perancangan RESTful API. Terbiasa bekerja secara mandiri dengan inisiatif tinggi dalam menggali kebutuhan sistem, memecahkan masalah secara analitis (problem solving), mengintegrasikan API pihak ketiga (payment gateway & WhatsApp API), serta membangun antarmuka front-end untuk konsumsi API. Tersertifikasi BNSP Web Developer.',
+                marginX, y, contentWidth, 4.1, 'normal', 8.9, [30, 30, 30]
+            );
+            y += 3;
+
+            // Pendidikan
+            y = addSectionHeader('PENDIDIKAN', y);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 15, 15);
+            doc.text('Sarjana Teknik Informatika, Universitas Komputer Indonesia (UNIKOM)', marginX, y);
+            doc.text('Okt 2022 - Okt 2026', pageWidth - marginX, y, { align: 'right' });
+            y += 4.3;
+            y = addWrappedText('IPK: 2.94/4.00', marginX, y, contentWidth, 4, 'normal', 8.9, [50, 50, 50]);
+            y += 2.5;
+
+            // Keterampilan Teknis & Pendukung
+            y = addSectionHeader('KETERAMPILAN TEKNIS & PENDUKUNG', y);
+            const skills = [
+                'Pengembangan Back-End & API: PHP (Laravel), Python (Flask), Java (Spring Boot), Perancangan & Integrasi RESTful API, Webhook, Autentikasi & Validasi Sisi Server',
+                'Basis Data & Arsitektur: PostgreSQL, MySQL, Microsoft SQL Server, Oracle SQL, Perancangan Skema Relasional, Pemrograman Berorientasi Objek (OOP)',
+                'Pengembangan Front-End: React.js, JavaScript, HTML5, CSS3, jQuery, Integrasi & Konsumsi REST API',
+                'Tools & Kualitas Kode: Git, GitHub, Visual Studio Code, NetBeans, Android Studio, Problem Solving, Debugging & Penyusunan Dokumentasi Teknis',
+                'Soft Skills & Bahasa: Inisiatif & Kemandirian (Ownership), Berpikir Kritis, Kerja Tim, Bahasa Indonesia (Native), Bahasa Inggris (TOEFL: 410)'
+            ];
+            skills.forEach(s => {
+                y = addWrappedText('• ' + s, marginX, y, contentWidth, 3.9, 'normal', 8.7, [30, 30, 30]);
+                y += 0.8;
+            });
+            y += 2.5;
+
+            // Pengalaman Kerja & Magang
+            y = addSectionHeader('PENGALAMAN KERJA & MAGANG', y);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 15, 15);
+            doc.text('Peserta Magang Web Developer - PT Teknologi Solusi Pendidikan (LatihHobi)', marginX, y);
+            doc.text('September 2025 (1 bulan)', pageWidth - marginX, y, { align: 'right' });
+            y += 4.2;
+
+            const internBullets = [
+                'Mengembangkan dan memelihara fitur front-end maupun back-end pada modul aplikasi web berbasis Laravel sesuai kebutuhan bisnis.',
+                'Melakukan troubleshooting dan bug fixing untuk menjaga keandalan serta performa sistem pada fitur pelaporan dan keranjang belanja.',
+                'Mengintegrasikan layanan komunikasi/notifikasi otomatis menggunakan WhatsApp API serta menyusun dokumentasi teknis fitur.'
+            ];
+            internBullets.forEach(b => {
+                y = addWrappedText('• ' + b, marginX + 2, y, contentWidth - 2, 3.9, 'normal', 8.7, [30, 30, 30]);
+                y += 0.6;
+            });
+            y += 2;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 15, 15);
+            doc.text('Admin E-Commerce & Editor Foto Produk — Paint Colour Bandung', marginX, y);
+            doc.text('2022 - 2024', pageWidth - marginX, y, { align: 'right' });
+            y += 4;
+            y = addWrappedText('Jl. Pungkur No. 19, Bandung, Jawa Barat', marginX, y, contentWidth, 3.8, 'italic', 8.4, [80, 80, 80]);
+            y = addWrappedText(
+                '• Mengelola operasional katalog digital pada platform Tokopedia, Shopee, dan Lazada, meliputi penambahan, pembaruan data, serta penyuntingan visual produk secara teliti.',
+                marginX + 2, y, contentWidth - 2, 3.9, 'normal', 8.7, [30, 30, 30]
+            );
+            y += 3;
+
+            // Projek Pengembangan Perangkat Lunak
+            y = addSectionHeader('PROJEK PENGEMBANGAN PERANGKAT LUNAK', y);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 15, 15);
+            doc.text('Website E-Commerce Full-Stack dengan Integrasi Payment Gateway Midtrans', marginX, y);
+            doc.text('2026', pageWidth - marginX, y, { align: 'right' });
+            y += 4.2;
+
+            const ecomBullets = [
+                'Merancang arsitektur back-end (Laravel) dan basis data relasional PostgreSQL serta MySQL untuk mengelola alur transaksi, autentikasi pengguna, dan validasi data sisi server.',
+                'Membangun RESTful API dan mengintegrasikan payment gateway Midtrans melalui webhook otomatis untuk pembaruan status pembayaran secara real-time.',
+                'Mengembangkan antarmuka front-end menggunakan React.js, JavaScript, HTML5, CSS3 untuk mengonsumsi API layanan dan mengelola kode sumber dengan Git/GitHub.'
+            ];
+            ecomBullets.forEach(b => {
+                y = addWrappedText('• ' + b, marginX + 2, y, contentWidth - 2, 3.9, 'normal', 8.7, [30, 30, 30]);
+                y += 0.6;
+            });
+            y += 2;
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 15, 15);
+            doc.text('Aplikasi Android Deteksi Warna Cat Kendaraan (Skripsi)', marginX, y);
+            doc.text('Feb - Sep 2026', pageWidth - marginX, y, { align: 'right' });
+            y += 4.2;
+
+            const skripsiBullets = [
+                'Mengembangkan aplikasi Android berorientasi objek (OOP) menggunakan Java dan OpenCV dengan penerapan parallel processing untuk meningkatkan kecepatan serta performa pemrosesan sistem.',
+                'Menambahkan fitur kalkulasi harga dan volume cat serta menyusun buku panduan manual penggunaan sistem.'
+            ];
+            skripsiBullets.forEach(b => {
+                y = addWrappedText('• ' + b, marginX + 2, y, contentWidth - 2, 3.9, 'normal', 8.7, [30, 30, 30]);
+                y += 0.6;
+            });
+            y += 3;
+
+            // Pengalaman Organisasi & Sertifikasi
+            y = addSectionHeader('PENGALAMAN ORGANISASI & SERTIFIKASI', y);
+            const orgCerts = [
+                { left: 'Himpunan Mahasiswa Teknik Informatika (HMIF) UNIKOM - Koordinator Logistik & Anggota', right: '2023 - 2025' },
+                { left: 'Sertifikasi BNSP — Pengembang Web (Web Developer), LSP Informatika', right: 'Agustus 2026' },
+                { left: 'Gemini Certified — University Student, Google for Education', right: 'Agustus 2026' }
+            ];
+            orgCerts.forEach(item => {
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.8);
+                doc.setTextColor(25, 25, 25);
+                doc.text('• ' + item.left, marginX, y);
+                doc.setFont('helvetica', 'bold');
+                doc.text(item.right, pageWidth - marginX, y, { align: 'right' });
+                y += 4.5;
+            });
+
+            doc.save('CV_Josafat_Pardamean_Pakpahan.pdf');
+            showToast('Mengunduh CV_Josafat_Pardamean_Pakpahan.pdf...');
+        }
+
+        // ==========================================
+        // 2. HERO NEURAL NETWORK PARTICLE CANVAS
+        // ==========================================
+        (function initHeroCanvas() {
+            const canvas = document.getElementById('hero-neural-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            let mouse = { x: null, y: null };
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+                const count = Math.min(68, Math.floor((width * height) / 16500));
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.55,
+                        vy: (Math.random() - 0.5) * 0.55,
+                        r: Math.random() * 1.8 + 1
+                    });
+                }
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                    mouse.x = e.clientX - rect.left;
+                    mouse.y = e.clientY - rect.top;
+                } else {
+                    mouse.x = null;
+                    mouse.y = null;
+                }
+            });
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                ctx.strokeStyle = 'rgba(118, 185, 0, 0.05)';
+                ctx.lineWidth = 1;
+                const gridSize = 48;
+                for (let gx = 0; gx < width; gx += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, height);
+                    ctx.stroke();
+                }
+                for (let gy = 0; gy < height; gy += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(width, gy);
+                    ctx.stroke();
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(118, 185, 0, 0.7)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(118, 185, 0, ${(1 - dist / 130) * 0.28})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                        if (mDist < 170) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.strokeStyle = `rgba(140, 224, 0, ${(1 - mDist / 170) * 0.55})`;
+                            ctx.lineWidth = 1.2;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            resize();
+            draw();
+        })();
+
+        // Subtle Hero Portrait Card Mouse Parallax
+        const heroSection = document.getElementById('profil');
+        const heroCard = document.getElementById('hero-parallax-card');
+        if (heroSection && heroCard) {
+            heroSection.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 1024) return;
+                const rect = heroSection.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                heroCard.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+            });
+            heroSection.addEventListener('mouseleave', () => {
+                heroCard.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+            });
+        }
+
+        // ==========================================
+        // 3. TOP SCROLL PROGRESS BAR, SCROLLSPY & BACK TO TOP
+        // ==========================================
+        const scrollProgressBar = document.getElementById('scroll-progress-bar');
+        const backToTopBtn = document.getElementById('back-to-top-btn');
+        const bttCircle = document.getElementById('btt-progress-circle');
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('#desktop-scrollspy-nav .nav-link');
+        const dotItems = document.querySelectorAll('#floating-dot-nav .dot-nav-item');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+            scrollProgressBar.style.width = (progress * 100) + '%';
+
+            if (scrollTop > 350) {
+                backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }
+            const circumference = 131.95;
+            bttCircle.style.strokeDashoffset = circumference - progress * circumference;
+
+            let currentId = 'profil';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 160;
+                if (scrollTop >= top) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-target') === currentId);
+            });
+            dotItems.forEach(dot => {
+                dot.classList.toggle('active', dot.getAttribute('data-target') === currentId);
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        // ==========================================
+        // 4. INTERSECTION OBSERVER SCROLL-REVEAL & COUNTERS
+        // ==========================================
+        const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Animated Number Counter (supports integer & decimal like 2.94)
+        const counters = document.querySelectorAll('.metric-counter');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseFloat(el.getAttribute('data-target'));
+                const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+                const suffix = el.getAttribute('data-suffix') || '';
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function updateCounter(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = eased * target;
+                    el.textContent = current.toFixed(decimals) + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        // Flash glow on completion
+                        el.style.textShadow = '0 0 20px rgba(118,185,0,0.8)';
+                        setTimeout(() => { el.style.textShadow = 'none'; }, 600);
+                    }
+                }
+                requestAnimationFrame(updateCounter);
+                observer.unobserve(el);
+            });
+        }, { threshold: 0.4 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ==========================================
+        // 5. 3D TILT & SPOTLIGHT HOVER ON NV-CARDS
+        // ==========================================
+        document.querySelectorAll('.nv-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+
+                if (window.innerWidth >= 768 && card.classList.contains('project-card')) {
+                    const rotateY = ((x / rect.width) - 0.5) * 6;
+                    const rotateX = -((y / rect.height) - 0.5) * 6;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // ==========================================
+        // 6. PROJECT FILTERING & CAROUSEL SPOTLIGHT
+        // ==========================================
+        const filterBtns = document.querySelectorAll('.proj-filter');
+        const projectCards = document.querySelectorAll('.project-card');
+        const projProgressBar = document.getElementById('projects-progress-bar');
+        let spotlightIdx = 0;
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-nv-green', 'text-black');
+                    b.classList.add('bg-[#1a1a1a]', 'text-gray-300', 'border', 'border-nv-border');
+                });
+                btn.classList.remove('bg-[#1a1a1a]', 'text-gray-300', 'border', 'border-nv-border');
+                btn.classList.add('bg-nv-green', 'text-black');
+
+                const filter = btn.getAttribute('data-filter');
+                let visibleCount = 0;
+
+                projectCards.forEach((card, idx) => {
+                    const cats = card.getAttribute('data-categories').split(' ');
+                    if (filter === 'all' || cats.includes(filter)) {
+                        card.style.display = 'flex';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(16px)';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, idx * 80);
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                const pct = Math.min(100, Math.round((visibleCount / projectCards.length) * 100));
+                projProgressBar.style.width = pct + '%';
+            });
+        });
+
+        function cycleProjectSpotlight(dir) {
+            const visibleCards = Array.from(projectCards).filter(c => c.style.display !== 'none');
+            if (!visibleCards.length) return;
+
+            spotlightIdx = (spotlightIdx + dir + visibleCards.length) % visibleCards.length;
+
+            visibleCards.forEach((card, idx) => {
+                if (idx === spotlightIdx) {
+                    card.style.borderColor = '#76b900';
+                    card.style.boxShadow = '0 0 28px rgba(118, 185, 0, 0.25)';
+                } else {
+                    card.style.borderColor = '#262626';
+                    card.style.boxShadow = 'none';
+                }
+            });
+
+            projProgressBar.style.width = (((spotlightIdx + 1) / visibleCards.length) * 100) + '%';
+        }
+
+        // ==========================================
+        // 7. MOBILE MENU DRAWER
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuDrawer.classList.toggle('hidden');
+        });
+        mobileMenuDrawer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 8. CASE STUDY MODAL & CV PREVIEW MODAL
+        // ==========================================
+        const caseStudies = {
+            ecommerce: {
+                eyebrow: 'Full-Stack & Payment Gateway • 2026',
+                title: 'Website E-Commerce Full-Stack dengan Integrasi Payment Gateway Midtrans',
+                meta: 'Full-Stack Software Engineer • 2026',
+                problem: 'Sistem transaksi digital membutuhkan arsitektur back-end dan front-end yang terpisah secara bersih, validasi data sisi server yang ketat, serta pembaruan status pembayaran otomatis secara real-time.',
+                highlights: [
+                    'Merancang arsitektur back-end (Laravel) dan basis data relasional PostgreSQL serta MySQL untuk mengelola alur transaksi, autentikasi pengguna, dan validasi data sisi server.',
+                    'Membangun RESTful API dan mengintegrasikan payment gateway Midtrans melalui webhook otomatis untuk pembaruan status pembayaran secara real-time.',
+                    'Mengembangkan antarmuka front-end menggunakan React.js, JavaScript, HTML5, CSS3 untuk mengonsumsi API layanan dan mengelola kode sumber dengan Git/GitHub.'
+                ],
+                tags: ['Laravel', 'React.js', 'PostgreSQL', 'MySQL', 'RESTful API', 'Midtrans Webhook', 'Git/GitHub']
+            },
+            skripsi: {
+                eyebrow: 'Mobile & Computer Vision • Proyek Skripsi UNIKOM',
+                title: 'Aplikasi Android Deteksi Warna Cat Kendaraan',
+                meta: 'Mobile & Computer Vision Developer • Feb – Sep 2026',
+                problem: 'Proses identifikasi warna cat kendaraan memerlukan kecepatan dan akurasi pemrosesan citra di perangkat mobile untuk menghitung volume kebutuhan serta estimasi biaya pengecatan.',
+                highlights: [
+                    'Mengembangkan aplikasi Android berorientasi objek (OOP) menggunakan Java dan OpenCV dengan penerapan parallel processing untuk meningkatkan kecepatan serta performa pemrosesan sistem.',
+                    'Menerapkan kalibrasi White Balance dan konversi ruang warna CIELAB untuk akurasi pencocokan warna.',
+                    'Menambahkan fitur kalkulasi harga dan volume cat serta menyusun buku panduan manual penggunaan sistem.'
+                ],
+                tags: ['Java (OOP)', 'Android Studio', 'OpenCV', 'Parallel Processing', 'CIELAB']
+            },
+            latihhobi: {
+                eyebrow: 'Production Web • PT Teknologi Solusi Pendidikan',
+                title: 'Platform Web Edukasi LatihHobi',
+                meta: 'Peserta Magang Web Developer • September 2025 (1 bulan)',
+                problem: 'Membutuhkan pengembangan dan pemeliharaan fitur modul aplikasi web edukasi pada sistem pelaporan, keranjang belanja, serta otomatisasi notifikasi kepada pengguna.',
+                highlights: [
+                    'Mengembangkan dan memelihara fitur front-end maupun back-end pada modul aplikasi web berbasis Laravel sesuai kebutuhan bisnis.',
+                    'Melakukan troubleshooting dan bug fixing untuk menjaga keandalan serta performa sistem pada fitur pelaporan dan keranjang belanja.',
+                    'Mengintegrasikan layanan komunikasi/notifikasi otomatis menggunakan WhatsApp API serta menyusun dokumentasi teknis fitur.'
+                ],
+                tags: ['PHP (Laravel)', 'MySQL', 'WhatsApp API', 'HTML5', 'CSS3', 'Dokumentasi Teknis']
+            }
+        };
+
+        const csModal = document.getElementById('case-study-modal');
+        const csPanel = document.getElementById('case-study-panel');
+
+        function openCaseStudy(id) {
+            const item = caseStudies[id];
+            if (!item) return;
+
+            document.getElementById('cs-eyebrow').textContent = item.eyebrow;
+            document.getElementById('cs-title').textContent = item.title;
+            document.getElementById('cs-meta').textContent = item.meta;
+            document.getElementById('cs-problem').textContent = item.problem;
+            document.getElementById('cs-highlights').innerHTML = item.highlights.map(h => `<li>${h}</li>`).join('');
+            document.getElementById('cs-tags').innerHTML = item.tags.map(t => `<span class="px-3 py-1 bg-black border border-nv-border text-white font-mono text-xs">${t}</span>`).join('');
+
+            openModalEl(csModal, csPanel);
+        }
+
+        function closeCaseStudy() {
+            closeModalEl(csModal, csPanel);
+        }
+
+        const cvModal = document.getElementById('cv-preview-modal');
+        const cvPanel = document.getElementById('cv-preview-panel');
+
+        function openCVPreviewModal() {
+            openModalEl(cvModal, cvPanel);
+        }
+
+        function closeCVPreviewModal() {
+            closeModalEl(cvModal, cvPanel);
+        }
+
+        function openModalEl(modal, panel) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'scale-95');
+                panel.classList.add('opacity-100', 'scale-100');
+            });
+        }
+
+        function closeModalEl(modal, panel) {
+            modal.classList.add('opacity-0');
+            panel.classList.remove('opacity-100', 'scale-100');
+            panel.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 260);
+        }
+
+        csModal.addEventListener('click', (e) => {
+            if (e.target === csModal) closeCaseStudy();
+        });
+        cvModal.addEventListener('click', (e) => {
+            if (e.target === cvModal) closeCVPreviewModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!csModal.classList.contains('hidden')) closeCaseStudy();
+                if (!cvModal.classList.contains('hidden')) closeCVPreviewModal();
+            }
+        });
+
+        // ==========================================
+        // 9. COPY EMAIL TO CLIPBOARD WITH TOAST
+        // ==========================================
+        function copyEmailAddress() {
+            const email = 'josafatperdamaianpakpahan@gmail.com';
+            const helper = document.createElement('textarea');
+            helper.value = email;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email disalin: ' + email);
+            } catch (err) {
+                showToast('Salin manual: ' + email);
+            }
+            document.body.removeChild(helper);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('nv-toast');
+            document.getElementById('nv-toast-text').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+    </script>
+
+    <!-- Final Polish: Hover ripple on CTA buttons, section entrance, keyboard shortcuts -->
+    <script>
+        // ==========================================
+        // I. RIPPLE EFFECT ON BUTTONS
+        // ==========================================
+        document.querySelectorAll('.nv-btn-primary, button[onclick]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.3);
+                    width: ${size}px; height: ${size}px;
+                    left: ${e.clientX - rect.left - size/2}px;
+                    top: ${e.clientY - rect.top - size/2}px;
+                    animation: ripple-out 0.6s ease-out forwards;
+                    pointer-events: none;
+                `;
+                // Add keyframe dynamically
+                if (!document.getElementById('ripple-style')) {
+                    const st = document.createElement('style');
+                    st.id = 'ripple-style';
+                    st.textContent = '@keyframes ripple-out { from { transform: scale(0); opacity: 1; } to { transform: scale(2.5); opacity: 0; } }';
+                    document.head.appendChild(st);
+                }
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 700);
+            });
+        });
+
+        // ==========================================
+        // J. KEYBOARD SHORTCUT HINTS
+        // ==========================================
+        document.addEventListener('keydown', e => {
+            if (e.altKey) {
+                if (e.key === 'c') { downloadCVPDF(); showToast('⌨ Alt+C — Mengunduh CV PDF...'); }
+                if (e.key === 'e') { copyEmailAddress(); }
+                if (e.key === 'g') { window.open('https://github.com/joesafat123', '_blank'); }
+            }
+        });
+
+        // ==========================================
+        // K. AMBIENT SECTION BORDER GLOW ON SCROLL
+        // ==========================================
+        const sections = document.querySelectorAll('section');
+        const sectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.boxShadow = 'inset 0 1px 0 rgba(118,185,0,0.1)';
+                } else {
+                    entry.target.style.boxShadow = '';
+                }
+            });
+        }, { threshold: 0.2 });
+        sections.forEach(s => sectionObserver.observe(s));
+
+        // ==========================================
+        // L. PROJECT CARD TILT ENHANCEMENT (stronger)
+        // ==========================================
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'transform 0.2s ease, box-shadow 0.3s ease, border-color 0.25s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.transition = 'transform 0.4s ease, box-shadow 0.3s ease, border-color 0.25s ease';
+            });
+        });
+
+        // ==========================================
+        // M. FOOTER CONTACT LINKS GLOW ON HOVER
+        // ==========================================
+        document.querySelectorAll('#kontak a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.textShadow = '0 0 12px rgba(118,185,0,0.6)';
+            });
+            link.addEventListener('mouseleave', () => {
+                link.style.textShadow = '';
+            });
+        });
+
+        // ==========================================
+        // N. AVAILABLE STATUS PING BADGE
+        // ==========================================
+        // Enhance status pill with live-time indicator
+        const statusPill = document.querySelector('.animate-ping');
+        if (statusPill) {
+            statusPill.parentElement.title = 'Status: Aktif mencari peluang karir';
+        }
+
+        // ==========================================
+        // O. SCROLL-BASED PARALLAX ON HERO GLOW
+        // ==========================================
+        const heroGlow = document.querySelector('.absolute.-right-24.top-1\\/4');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (heroGlow && scrollY < window.innerHeight) {
+                heroGlow.style.transform = `translateY(${scrollY * 0.3}px)`;
+            }
+        }, { passive: true });
+
+        // ==========================================
+        // P. DYNAMIC CURRENT YEAR IN FOOTER
+        // ==========================================
+        document.querySelectorAll('p').forEach(p => {
+            if (p.textContent.includes('© 2026')) {
+                p.textContent = p.textContent.replace('2026', new Date().getFullYear());
+            }
+        });
+
+        // Show keyboard shortcut hint (once)
+        setTimeout(() => {
+            if (!sessionStorage.getItem('kbHintShown')) {
+                showToast('💡 Tips: Alt+C unduh CV, Alt+E salin email, Alt+G buka GitHub');
+                sessionStorage.setItem('kbHintShown', '1');
+            }
+        }, 4000);
+    </script>
+</body>
+</html>
